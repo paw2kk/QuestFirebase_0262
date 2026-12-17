@@ -1,4 +1,9 @@
 package com.example.questfirebase_0262.view.route
+import com.example.questfirebase_0262.view.route.DestinasiNavigasi
+import com.example.questfirebase_0262.R
 
-object DestinasiEntry {
+
+object DestinasiEntry : DestinasiNavigasi {
+    override val route = "item_entry"
+    override val titleRes = R.string.entry_siswa
 }
