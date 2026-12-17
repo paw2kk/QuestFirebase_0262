@@ -14,4 +14,5 @@ data class DetailSiswa(
     val telpon: String = ""
 )
 
-fun
+fun DetailSiswa.toDatasiswa(): Siswa = Siswa(id, nama, alamat, telpon)
+fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
