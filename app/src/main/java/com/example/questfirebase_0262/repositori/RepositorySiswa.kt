@@ -1,6 +1,8 @@
 package com.example.questfirebase_0262.repositori
 
 import com.example.questfirebase_0262.modeldata.Siswa
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.tasks.await
 
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
@@ -18,9 +20,14 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         return try {
             collection.get().await().documents.map {doc->
                 Siswa(
-                    id = doc.getlong
+                    id = doc.getLong("id") ?:0,
+                    nama = doc.getString("nama") ?:"",
+                    alamat = doc.getString("alamat") ?:"",
+                    telpon = doc.getString("telpon") ?:""
                 )
             }
+        } catch (e : Exception){
+            emptyList()
         }
     }
 }
