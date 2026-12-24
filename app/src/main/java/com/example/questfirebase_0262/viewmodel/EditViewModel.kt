@@ -3,8 +3,11 @@ package com.example.questfirebase_0262.viewmodel
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.questfirebase_0262.modeldata.UIStateSiswa
 import com.example.questfirebase_0262.repositori.RepositorySiswa
+import com.example.questfirebase_0262.view.route.DestinasiDetail
+import kotlinx.coroutines.launch
 import kotlin.text.get
 
 class EditViewModel(savedStateHandle: SavedStateHandle, private val repositorySiswa: RepositorySiswa): ViewModel() {
